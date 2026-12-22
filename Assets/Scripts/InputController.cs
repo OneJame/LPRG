@@ -1,7 +1,14 @@
 using UnityEngine;
 
-public class InputBehaviour : MonoBehaviour
+public class InputController : MonoBehaviour
 {
+
+    public string inputSteerAxis = "Horizontal";
+    public string inputThrottleAxis = "Vertical";
+    public float ThrottleInput { get; private set;}
+    public float SteerInput { get; private set;}
+
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -11,6 +18,9 @@ public class InputBehaviour : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        SteerInput = Input.GetAxis(inputSteerAxis);
+        ThrottleInput = Input.GetAxis(inputThrottleAxis);
+
+
     }
 }
