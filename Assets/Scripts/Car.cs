@@ -17,8 +17,8 @@ public class Car1 : MonoBehaviour
 
     void FixedUpdate()
     {
-        wheelColliderLeftBack.motorTorque = Input.GetAxis("vertical") * motorTorque;
-        wheelColliderLeftBack.motorTorque = Input.GetAxis("vertical") * motorTorque;
+        wheelColliderLeftBack.motorTorque = Input.GetAxis("Vertical") * motorTorque;
+        wheelColliderLeftBack.motorTorque = Input.GetAxis("Vertical") * motorTorque;
 
     }
 
@@ -33,6 +33,14 @@ public class Car1 : MonoBehaviour
 
         wheelColliderRightFront.GetWorldPose(out pos, out rot);
         wheelRightFront.position = pos;
-        wheelRightFront.rotation = rot;
+        wheelRightFront.rotation = rot * Quaternion.Euler(0,180,0);
+
+        wheelColliderLeftBack.GetWorldPose(out pos, out rot);
+        wheelLeftBack.position = pos;
+        wheelLeftBack.rotation = rot;
+
+        wheelColliderRightBack.GetWorldPose(out pos, out rot);
+        wheelRightBack.position = pos;
+        wheelRightBack.rotation = rot * Quaternion.Euler(0,180,0);
     }
 }
