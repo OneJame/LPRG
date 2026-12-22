@@ -148,7 +148,41 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 621887838}
+  - {fileID: 1843681846}
+  - {fileID: 1576130256}
+  - {fileID: 532501646}
+  - {fileID: 228416363}
+  m_Father: {fileID: 3752347451710999225}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &186982957
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 186982958}
+  m_Layer: 0
+  m_Name: CenterOfMass
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &186982958
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 186982957}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.393, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 3752347451710999225}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &228416362
@@ -161,8 +195,9 @@ GameObject:
   m_Component:
   - component: {fileID: 228416363}
   - component: {fileID: 228416364}
+  - component: {fileID: 228416365}
   m_Layer: 0
-  m_Name: wheelColliderRightFront
+  m_Name: RightFront
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -177,11 +212,12 @@ Transform:
   m_GameObject: {fileID: 228416362}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.95, y: 0.97, z: -1.45}
+  m_LocalPosition: {x: -0.94999886, y: 0.9699998, z: -1.4500003}
   m_LocalScale: {x: 3.930285, y: 3.930285, z: 3.930285}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1904788275}
+  m_Children:
+  - {fileID: 4558655912919412634}
+  m_Father: {fileID: 107502551}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!146 &228416364
 WheelCollider:
@@ -222,6 +258,21 @@ WheelCollider:
   m_LayerOverridePriority: 0
   m_Enabled: 1
   m_ProvidesContacts: 0
+--- !u!114 &228416365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 228416362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 240890e63721d65eea59e42e4dbd200d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wheel
+  steer: 1
+  invertSteer: 0
+  power: 0
 --- !u!1 &427775689
 GameObject:
   m_ObjectHideFlags: 0
@@ -234,7 +285,7 @@ GameObject:
   - component: {fileID: 427775692}
   - component: {fileID: 427775691}
   m_Layer: 0
-  m_Name: wheelLeftBack
+  m_Name: Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -249,11 +300,11 @@ Transform:
   m_GameObject: {fileID: 427775689}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 0.83322, y: 0.3769525, z: 1.4259996}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.02971317, y: -0.15089169, z: 0.00076312677}
+  m_LocalScale: {x: 0.25443447, y: 0.25443447, z: 0.25443447}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 621887838}
+  m_Father: {fileID: 1843681846}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!23 &427775691
 MeshRenderer:
@@ -325,7 +376,7 @@ GameObject:
   - component: {fileID: 430553515}
   - component: {fileID: 430553514}
   m_Layer: 0
-  m_Name: wheelRightBack
+  m_Name: Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -340,11 +391,11 @@ Transform:
   m_GameObject: {fileID: 430553512}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.83322, y: 0.3769525, z: 1.4259996}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.029712686, y: -0.15089169, z: 0.00076324807}
+  m_LocalScale: {x: 0.25443447, y: 0.25443447, z: 0.25443447}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 621887838}
+  m_Father: {fileID: 1576130256}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &430553514
 MeshRenderer:
@@ -414,8 +465,9 @@ GameObject:
   m_Component:
   - component: {fileID: 532501646}
   - component: {fileID: 532501647}
+  - component: {fileID: 532501648}
   m_Layer: 0
-  m_Name: wheelColliderLeftFront
+  m_Name: LeftFront
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -430,11 +482,12 @@ Transform:
   m_GameObject: {fileID: 532501645}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.95, y: 0.97, z: -1.45}
+  m_LocalPosition: {x: 0.95000076, y: 0.9699998, z: -1.4500003}
   m_LocalScale: {x: 3.930285, y: 3.930285, z: 3.930285}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1904788275}
+  m_Children:
+  - {fileID: 1204620999}
+  m_Father: {fileID: 107502551}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!146 &532501647
 WheelCollider:
@@ -475,41 +528,21 @@ WheelCollider:
   m_LayerOverridePriority: 0
   m_Enabled: 1
   m_ProvidesContacts: 0
---- !u!1 &621887837
-GameObject:
+--- !u!114 &532501648
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 621887838}
-  m_Layer: 0
-  m_Name: Mesh
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &621887838
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 621887837}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4558655912919412634}
-  - {fileID: 1204620999}
-  - {fileID: 430553513}
-  - {fileID: 427775690}
-  m_Father: {fileID: 107502551}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_GameObject: {fileID: 532501645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 240890e63721d65eea59e42e4dbd200d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wheel
+  steer: 1
+  invertSteer: 0
+  power: 0
 --- !u!1 &1007947387
 GameObject:
   m_ObjectHideFlags: 0
@@ -537,13 +570,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1007947387}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
-  m_LocalPosition: {x: 0, y: 3.55, z: 5.79}
+  m_LocalRotation: {x: -0, y: 0.8439082, z: -0.53648776, w: 0}
+  m_LocalPosition: {x: 16.79, y: 55.5, z: 78.4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3752347451710999225}
-  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 64.89, y: 180, z: 0}
 --- !u!114 &1007947389
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -659,7 +692,7 @@ GameObject:
   - component: {fileID: 1204621001}
   - component: {fileID: 1204621000}
   m_Layer: 0
-  m_Name: wheelLeftFront
+  m_Name: Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -674,11 +707,11 @@ Transform:
   m_GameObject: {fileID: 1204620998}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
-  m_LocalPosition: {x: 0.83322, y: 0.3769525, z: -1.4467648}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -0.02971317, y: -0.15089169, z: 0.00082318205}
+  m_LocalScale: {x: 0.25443447, y: 0.25443447, z: 0.25443447}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 621887838}
+  m_Father: {fileID: 532501646}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!23 &1204621000
 MeshRenderer:
@@ -748,8 +781,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1576130256}
   - component: {fileID: 1576130257}
+  - component: {fileID: 1576130258}
   m_Layer: 0
-  m_Name: wheelColliderRightBack
+  m_Name: RightBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -764,11 +798,12 @@ Transform:
   m_GameObject: {fileID: 1576130255}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.95, y: 0.97, z: 1.423}
+  m_LocalPosition: {x: -0.94999886, y: 0.9699998, z: 1.4229999}
   m_LocalScale: {x: 3.930285, y: 3.930285, z: 3.930285}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1904788275}
+  m_Children:
+  - {fileID: 430553513}
+  m_Father: {fileID: 107502551}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!146 &1576130257
 WheelCollider:
@@ -809,6 +844,21 @@ WheelCollider:
   m_LayerOverridePriority: 0
   m_Enabled: 1
   m_ProvidesContacts: 0
+--- !u!114 &1576130258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1576130255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 240890e63721d65eea59e42e4dbd200d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wheel
+  steer: 0
+  invertSteer: 0
+  power: 1
 --- !u!1 &1805589354
 GameObject:
   m_ObjectHideFlags: 0
@@ -867,8 +917,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.45, y: 0.15, z: 0.96}
-  m_Center: {x: -0.12, y: 0.19, z: -1.2}
+  m_Size: {x: 0.45, y: 0.1, z: 0.96}
+  m_Center: {x: -0.12, y: 0.25, z: -1.2}
 --- !u!4 &1805589357
 Transform:
   m_ObjectHideFlags: 0
@@ -894,8 +944,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1843681846}
   - component: {fileID: 1843681847}
+  - component: {fileID: 1843681848}
   m_Layer: 0
-  m_Name: wheelColliderLeftBack
+  m_Name: LeftBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -910,11 +961,12 @@ Transform:
   m_GameObject: {fileID: 1843681845}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.95, y: 0.97, z: 1.4230005}
+  m_LocalPosition: {x: 0.95000076, y: 0.9699998, z: 1.4230003}
   m_LocalScale: {x: 3.930285, y: 3.930285, z: 3.930285}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1904788275}
+  m_Children:
+  - {fileID: 427775690}
+  m_Father: {fileID: 107502551}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!146 &1843681847
 WheelCollider:
@@ -955,41 +1007,21 @@ WheelCollider:
   m_LayerOverridePriority: 0
   m_Enabled: 1
   m_ProvidesContacts: 0
---- !u!1 &1904788274
-GameObject:
+--- !u!114 &1843681848
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1904788275}
-  m_Layer: 0
-  m_Name: WheelColliders
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1904788275
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1904788274}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 228416363}
-  - {fileID: 1576130256}
-  - {fileID: 532501646}
-  - {fileID: 1843681846}
-  m_Father: {fileID: 3752347451710999225}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_GameObject: {fileID: 1843681845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 240890e63721d65eea59e42e4dbd200d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Wheel
+  steer: 0
+  invertSteer: 0
+  power: 1
 --- !u!4 &543450652676293832
 Transform:
   m_ObjectHideFlags: 0
@@ -1000,7 +1032,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 27.471895, y: 1.9916118, z: -23.166178}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6637566460282848584}
@@ -1219,15 +1251,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 892970855583302739}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 27.549604, y: 3.37, z: 9.818187}
-  m_LocalScale: {x: 0.25443447, y: 0.25443447, z: 0.25443447}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 16.6, y: 2.06, z: 5.14}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1805589357}
   - {fileID: 107502551}
-  - {fileID: 1904788275}
-  - {fileID: 1007947388}
+  - {fileID: 186982958}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!23 &3855073656205796058
@@ -1366,11 +1397,11 @@ Transform:
   m_GameObject: {fileID: 9168880557936129575}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.83322, y: 0.3769525, z: -1.4467648}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0.029712686, y: -0.15089169, z: 0.00082318205}
+  m_LocalScale: {x: 0.25443444, y: 0.25443444, z: 0.25443444}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 621887838}
+  m_Father: {fileID: 228416363}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &4882086718301569709
 MeshFilter:
@@ -1502,6 +1533,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e9fd5c997e9ee7ade80b32c7308de9a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Car1
+  centerOfMass: {fileID: 186982958}
   wheelColliderLeftFront: {fileID: 532501647}
   wheelColliderLeftBack: {fileID: 1843681847}
   wheelColliderRightFront: {fileID: 228416364}
@@ -1510,7 +1542,7 @@ MonoBehaviour:
   wheelLeftBack: {fileID: 427775690}
   wheelRightFront: {fileID: 4558655912919412634}
   wheelRightBack: {fileID: 430553513}
-  motorTorque: 100
+  motorTorque: 1500
   maxSteer: 20
 --- !u!54 &5615520003275029545
 Rigidbody:
@@ -1520,7 +1552,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 892970855583302739}
   serializedVersion: 5
-  m_Mass: 500
+  m_Mass: 1200
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -1791,7 +1823,7 @@ GameObject:
   - component: {fileID: 3073727282027580855}
   - component: {fileID: 7804875690131444774}
   m_Layer: 0
-  m_Name: wheelRightFront
+  m_Name: Mesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1840,3 +1872,4 @@ SceneRoots:
   m_Roots:
   - {fileID: 543450652676293832}
   - {fileID: 3752347451710999225}
+  - {fileID: 1007947388}
